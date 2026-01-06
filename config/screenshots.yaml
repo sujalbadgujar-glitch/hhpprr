@@ -1,0 +1,96 @@
+jira:
+  enabled: true
+  dashboard_id: "10193"
+  screenshots:
+    customer_bugs_by_severity:
+      enabled: true
+      filename: jira_customer_bugs_by_severity.png
+    sla_breached_customer_bugs:
+      enabled: true
+      filename: jira_sla_breached_customer_bugs.png
+pagerduty:
+  enabled: true
+  report_url: https://mindtickle.pagerduty.com/analytics/insights/incident-activity-report/zVzPNp26w5gCfuqxQmCdMQ
+  escalation_policy: Data Platform Escalation Policy
+  team: Data Platform
+  urgency: High
+  screenshots:
+    current_month:
+      enabled: true
+      filename: pd_graph_1m.png
+    last_180_days:
+      enabled: true
+      filename: pd_graph_180d.png
+datadog:
+  enabled: true
+  site: datadoghq.com
+  screenshots:
+    - url: "https://app.datadoghq.com/dashboard/bbg-w2b-zmn/data-platform-secor?fromUser=true&refresh_mode=sliding&tpl_var_asg%5B0%5D=data-platform-secor-generic-asg-prod&tpl_var_consumer_group%5B0%5D=secor-generic-prod&from_ts=1751458304247&to_ts=1767355904247&live=true"
+      x_path: '//*[@id="widget_4461324128445168"]/div/div/div/div[1]'
+      time_frames: [1, 6]
+      filename: "secor-lag_metrics_prod_{suffix}.png"
+
+    - url: "https://app.datadoghq.com/dashboard/bbg-w2b-zmn/data-platform-secor?fromUser=true&refresh_mode=sliding&tpl_var_asg%5B0%5D=data-platform-secor-generic-asg-prod-us&tpl_var_consumer_group%5B0%5D=secor-generic-prod-us&from_ts=1751458393646&to_ts=1767355993646&live=true"
+      x_path: '//*[@id="widget_4461324128445168"]/div/div/div/div[1]'
+      time_frames: [1, 6]
+      filename: "secor_lag_metrics_prod-us_{suffix}.png"
+
+    - url: "https://app.datadoghq.com/dashboard/brw-j8m-ykj/data-platform-mwaa---airflow?fromUser=false&refresh_mode=paused&tpl_var_environment%5B0%5D=data-platform-airflow-environment-v2-prod&from_ts=1727721000000&to_ts=1730399340000&live=false"
+      x_path: '//*[@id="sub_board"]/div/div/div[1]/div'
+      time_frames: [1, 6]
+      filename: "airflow_metrics_prod_{suffix}.png"
+
+    - url: "https://app.datadoghq.com/dashboard/brw-j8m-ykj/data-platform-mwaa---airflow?fromUser=false&refresh_mode=paused&tpl_var_environment%5B0%5D=data-platform-airflow-environment-v2-prod-us&from_ts=1727721000000&to_ts=1730399340000&live=false"
+      x_path: '//*[@id="sub_board"]/div/div/div[1]/div'
+      time_frames: [1, 6]
+      filename: "airflow_metrics_prod-us_{suffix}.png"
+
+    - url: "https://app.datadoghq.com/dashboard/b9p-2f6-udw/data-platform-snowflake?fromUser=false&refresh_mode=paused&tpl_var_account%5B0%5D=mindtickle-data-platform-prod&from_ts=1714501800000&to_ts=1730399340000&live=false"
+      x_path: '//*[@id="sub_board"]/div/div/div[1]/div'
+      time_frames: [1, 6]
+      filename: "snowflake_metrics_prod_{suffix}.png"
+
+    - url: "https://app.datadoghq.com/dashboard/b9p-2f6-udw/data-platform-snowflake?fromUser=false&refresh_mode=paused&tpl_var_account%5B0%5D=mindtickle-data-platform-prod-us&from_ts=1714501800000&to_ts=1730399340000&live=false"
+      x_path: '//*[@id="sub_board"]/div/div/div[1]/div'
+      time_frames: [1, 6]
+      filename: "snowflake_metrics_prod-us_{suffix}.png"
+
+cloudwatch:
+  enabled: false
+  region: us-east-1
+  screenshots:
+    # CloudWatch screenshots will be configured here
+
+domains:
+  analytics:
+    jira:
+      enabled: true
+      dashboard_id: "10193"
+    pagerduty:
+      enabled: true
+    datadog:
+      enabled: false
+      dashboards:
+        - id: bbg-w2b-zmn
+          enabled: true
+  data_platform:
+    jira:
+      enabled: true
+    pagerduty:
+      enabled: true
+    datadog:
+      enabled: true
+      dashboards:
+        - id: bbg-w2b-zmn
+          enabled: true
+        - id: brw-j8m-ykj
+          enabled: true
+global:
+  screenshots_dir: screenshots
+  playwright:
+    headless: false
+    browser: chromium
+    timeout: 60000
+    viewport:
+      width: 1920
+      height: 1080
